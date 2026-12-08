@@ -40,9 +40,7 @@ spec:
     - id: publish
       name: Publish
       action: publish:github
-      input:
-        allowedHosts:
-          - github.com
+      input: 
         description: This is ${{ parameters.component_id }}
         repoUrl: github.com?owner=glodean19&repo=${{parameters.component_id}}
         protectDefaultBranch: false
