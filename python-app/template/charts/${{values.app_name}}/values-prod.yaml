@@ -1,0 +1,10 @@
+replicaCount: 2
+
+image:
+  repository: glodean19/${{values.app_name}}:${{ '${{ env.COMMIT_ID}}' }}
+  pullPolicy: IfNotPresent
+  tag: ${{values.app_name}}-${{values.app_env}}-latest
+resources:
+  requests:
+    cpu: 60m
+    memory: 60M
