@@ -1,4 +1,4 @@
-# Documents for pe-app
+# Documents for ${{values.app_name}}
 
 This application has two endpoints:
 
