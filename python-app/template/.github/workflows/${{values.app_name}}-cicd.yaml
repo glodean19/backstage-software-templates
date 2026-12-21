@@ -69,6 +69,17 @@ jobs:
             --grpc-web \
             --username admin \
             --password "$ARGOCD_PASSWORD"
-          argocd app list --insecure --grpc-web
-          argocd app sync ${{values.app_name}}-${{values.app_env}} --insecure --grpc-web
+
+          argocd app create ${{values.app_name}} \
+            --repo https://github.com{{values.app_name}}.git \
+            --path charts/${{values.app_name}} \
+            --dest-server https://default.svc \
+            --dest-namespace ${{values.app_namespace}} \
+            --values values-${{values.app_env}}.yaml \
+            --sync-option CreateNamespace=true \
+            --upsert \
+            --insecure \
+            --grpc-web
+
+          argocd app sync argocd/${{values.app_name}} --insecure --grpc-web
 
