@@ -41,16 +41,16 @@ jobs:
       - name: Modify values file
         shell: bash
         run: |
-          echo ${{ needs.ci.outputs.commit_id }}
+          echo ${{ '${{ needs.ci.outputs.commit_id }}' }}
           rm -f /tmp/yq
-          sed -i 's/tag:.*/tag: "${{ needs.ci.outputs.commit_id }}"/' charts/${{values.app_name}}/values-${{values.app_env}}.yaml
+          sed -i 's/tag:.*/tag: "${{ '${{ needs.ci.outputs.commit_id }}' }}"/' charts/${{values.app_name}}/values-${{values.app_env}}.yaml
           cat charts/${{values.app_name}}/values.yaml
 
 
       - name: Commit changes
         uses: EndBug/add-and-commit@v9
         with:
-          message: 'Upadtes values.yam with commit ${{ needs.ci.outputs.commit_id }}'
+          message: "Upadtes values.yam with commit ${{ '${{ needs.ci.outputs.commit_id }}' }}"
 
       - name: Install argocd
         shell: bash
@@ -61,25 +61,10 @@ jobs:
 
       - name: Argocd app sync
         shell: bash
-        env:
-          ARGOCD_PASSWORD: ${{ '${{ secrets.ARGOCD_PASSWORD }}' }}
         run: |
           argocd login argocd-server.argocd \
-            --insecure \
-            --grpc-web \
-            --username admin \
-            --password "$ARGOCD_PASSWORD"
-
-          argocd app create ${{values.app_name}} \
-            --repo https://github.com{{values.app_name}}.git \
-            --path charts/${{values.app_name}} \
-            --dest-server https://default.svc \
-            --dest-namespace ${{values.app_namespace}} \
-            --values values-${{values.app_env}}.yaml \
-            --sync-option CreateNamespace=true \
-            --upsert \
-            --insecure \
-            --grpc-web
-
-          argocd app sync argocd/${{values.app_name}} --insecure --grpc-web
-
+           --insecure \
+           --grpc-web \
+           --username admin \
+           --password ${{ '${{ secrets.ARGOCD_PASSWORD }}' }}
+          argocd app sync ${{values.app_name}}
