@@ -44,7 +44,7 @@ jobs:
           echo ${{ needs.ci.outputs.commit_id }}
           rm -f /tmp/yq
           sed -i 's/tag:.*/tag: "${{ needs.ci.outputs.commit_id }}"/' charts/${{values.app_name}}/values-${{values.app_env}}.yaml
-          cat charts/pe-app/values.yaml
+          cat charts/${{values.app_name}}/values.yaml
 
 
       - name: Commit changes
