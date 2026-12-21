@@ -67,4 +67,4 @@ jobs:
            --grpc-web \
            --username admin \
            --password ${{ '${{ secrets.ARGOCD_PASSWORD }}' }}
-          argocd app sync ${{values.app_name}}
+          argocd app sync ${{values.app_name}}-${{values.app_env}}
