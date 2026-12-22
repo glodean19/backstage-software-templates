@@ -1,7 +1,8 @@
 replicaCount: 1
 
 image:
-  repository: glodean19/${{values.app_name}}:${{ '${{ env.COMMIT_ID}}' }}
+  #repository: glodean19/${{values.app_name}}:${{ '${{ env.COMMIT_ID}}' }}
+  repository: glodean19/${{values.app_name}}
   pullPolicy: IfNotPresent
   tag: ${{values.app_name}}-${{values.app_env}}-latest
 resources:
