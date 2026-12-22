@@ -62,6 +62,13 @@ jobs:
       - name: Ensure argocd repo and app
         shell: bash
         run: |
+          #login first so the CLI save server address and token
+          argocd login argocd-server.argocd \
+           --insecure \
+           --grpc-web \
+           --username admin \
+           --password ${{ '${{ secrets.ARGOCD_PASSWORD }}' }}
+
           # connects the argocd repo
           repo='https://github.com/glodean-19/${{values.app_name}}.git'
           argocd repo list | grep -q $repo || argocd repo add $repo
@@ -80,10 +87,5 @@ jobs:
       - name: Argocd app sync
         shell: bash
         run: |
-          argocd login argocd-server.argocd \
-           --insecure \
-           --grpc-web \
-           --username admin \
-           --password ${{ '${{ secrets.ARGOCD_PASSWORD }}' }}
           argocd app sync ${{values.app_name}}
           argocd app wait ${{values.app_name}} --timeout 180
